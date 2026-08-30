@@ -16,11 +16,16 @@ from dotenv import load_dotenv
 load_dotenv(ROOT / ".env")
 
 from rag.pipeline import RAGPipeline  # noqa: E402
+from rag.security import SecurityConfig  # noqa: E402
 
 
 def print_response(result) -> None:
     print("\n--- ответ ---")
     print(result.answer)
+    if result.blocked_chunks:
+        print(f"\n(отфильтровано чанков: {result.blocked_chunks})")
+    if result.filtered_output:
+        print("(сработала защита: post-check или chunk-filter)")
     if result.chunks:
         print("\n--- источники ---")
         for hit in result.chunks:
@@ -55,13 +60,21 @@ def main() -> None:
         help="без вызова YandexGPT (проверка retrieval)",
     )
     parser.add_argument("--index", type=Path, default=None)
+    parser.add_argument(
+        "--unsafe",
+        action="store_true",
+        help="отключить фильтры безопасности (демо уязвимости, Задание 5)",
+    )
     args = parser.parse_args()
+
+    security = SecurityConfig.disabled() if args.unsafe else SecurityConfig()
 
     pipeline = RAGPipeline(
         index_dir=args.index,
         top_k=args.top_k,
         min_score=args.min_score,
         dry_run=args.dry_run,
+        security=security,
     )
 
     if args.ask:

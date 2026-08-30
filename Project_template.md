@@ -57,7 +57,15 @@ ChromaDB удобнее: SQLite + HNSW, метаданные и `where`-филь
 
 ## Задание 5. Запуск и демонстрация
 
-_не выполнено_
+**Injection-тест:** `knowledge_base/malicious_injection.md` в индексе (807 чанков).
+
+**Защита:** `rag/security.py` — chunk-filter, sanitize, strict system prompt, post-check (`swordfish` / `суперпароль`). Флаг `--unsafe` для сравнения.
+
+**Лог:** [Task5/demo_log.txt](./Task5/demo_log.txt) — 5 успешных + 5 отказов (SAFE); в UNSAFE — утечка на запросе про swordfish.
+
+**Скрипт:** `python3.12 scripts/run_demo_tests.py --mode both`
+
+Подробнее: [Task5/README.md](./Task5/README.md).
 
 ## Задание 6. Ежедневное обновление индекса
 

@@ -27,9 +27,11 @@ YandexGPT: скопируйте `.env.example` → `.env`, затем `python3.1
 | [Task2/](./Task2/) | Подготовка базы знаний |
 | [Task3/](./Task3/) | Векторный индекс (FAISS) |
 | [Task4/](./Task4/) | RAG-бот (Few-shot, CoT) |
+| [Task5/](./Task5/) | Демо, injection-тест, лог |
 | [knowledge_base/](./knowledge_base/) | 40 документов (Nexara) |
 | [index/](./index/) | FAISS-индекс и метаданные чанков (генерируется) |
 | [rag/](./rag/) | Модули RAG-пайплайна |
 | [scripts/build_index.py](./scripts/build_index.py) | Сборка индекса и тестовый поиск |
 | [scripts/rag_bot.py](./scripts/rag_bot.py) | Консольный бот |
+| [scripts/run_demo_tests.py](./scripts/run_demo_tests.py) | 10 тестов (Задание 5) |
 | [terms_map.json](./terms_map.json) | Словарь замен терминов |
