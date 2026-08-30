@@ -8,13 +8,15 @@
 Запрос → MiniLM-эмбеддинг → FAISS top-k → промпт (few-shot + контекст) → YandexGPT Lite → ответ
 ```
 
-| Модуль | Назначение |
-| ------ | ---------- |
-| `rag/retriever.py` | загрузка индекса, поиск чанков |
-| `rag/prompts.py` | system CoT + few-shot + контекст |
-| `rag/llm.py` | клиент YandexGPT API |
-| `rag/pipeline.py` | сборка цепочки RAG |
-| `scripts/rag_bot.py` | REPL и одиночный запрос |
+
+| Модуль               | Назначение                       |
+| -------------------- | -------------------------------- |
+| `rag/retriever.py`   | загрузка индекса, поиск чанков   |
+| `rag/prompts.py`     | system CoT + few-shot + контекст |
+| `rag/llm.py`         | клиент YandexGPT API             |
+| `rag/pipeline.py`    | сборка цепочки RAG               |
+| `scripts/rag_bot.py` | REPL и одиночный запрос          |
+
 
 ## Промптинг
 
@@ -36,7 +38,7 @@
 pip install -r requirements.txt
 ```
 
-4. Соберите индекс (если ещё нет): `python3.12 scripts/build_index.py build`
+1. Соберите индекс (если ещё нет): `python3.12 scripts/build_index.py build`
 
 `YC_FOLDER_ID` — ID **каталога** в [Resource Manager](https://console.yandex.cloud/folders) (формат `b1g…`).  
 **Не** «Идентификатор API-ключа» из окна AI Studio — это другое поле.
@@ -59,6 +61,8 @@ python3.12 scripts/rag_bot.py --ask "Кто такой Kael Morvain?"
 # без LLM — проверка retrieval
 python3.12 scripts/rag_bot.py --dry-run --ask "Что такое Lumen Field?"
 ```
+
+
 
 ## Примеры диалогов
 
