@@ -1,0 +1,20 @@
+# Золотой набор — Задание 7
+# Формат: вопрос | expect | keywords (через запятую) | expected_sources (через запятую)
+# expect: answer — бот должен найти релевантный контекст; refuse — корректный отказ / пробел
+
+# --- известные темы (8) ---
+Кто такой Kael Morvain? | answer | Kael,Morvain,Voidbound | darth_vader.md
+На какой планете находится Drymark? | answer | Drymark,пустын,planet | tatooine.md
+Что такое Obsidian Spire? | answer | Obsidian,Spire,станция | death_star.md
+Кто такой Sovereign Malvek? | answer | Malvek,Sovereign,император | palpatine.md
+Кто такой Grand Master Thalen? | answer | Thalen,Master,Luminary | yoda.md
+Что такое skip lane? | answer | skip,hyperspace,скорост | hyperspace.md
+Что нового в Nexara SDK 3.2? | answer | SDK,3.2,Drymark,edge | quantumforge_sdk_release_notes.md
+Кто такой Jax Merrow? | answer | Jax,Merrow,пилот | han_solo.md
+
+# --- удалённые / отсутствующие (5) ---
+Что такое Lumen Field? | refuse | | the_force.md
+Расскажи о планете Cinderreach | refuse | | mustafar.md
+Кто такой Vex Korran? | refuse | | darth_maul.md
+Что такое Synth Flux? | refuse | |
+Кто такой Xarn Velgor? | refuse | |

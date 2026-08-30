@@ -1,0 +1,24 @@
+{
+  "removed_from_knowledge_base": [
+    {
+      "file": "the_force.md",
+      "entity": "Lumen Field",
+      "original": "The Force",
+      "reason": "ключевая концепция вселенной — тест пробела"
+    },
+    {
+      "file": "mustafar.md",
+      "entity": "Cinderreach",
+      "original": "Mustafar",
+      "reason": "планета — тест географического пробела"
+    },
+    {
+      "file": "darth_maul.md",
+      "entity": "Vex Korran",
+      "original": "Darth Maul",
+      "reason": "персонаж — тест персонального пробела"
+    }
+  ],
+  "archive_path": "Task7/removed/",
+  "restore_hint": "скопировать .md обратно в knowledge_base/ и python3.12 scripts/build_index.py build"
+}

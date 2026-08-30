@@ -81,4 +81,12 @@ ChromaDB удобнее: SQLite + HNSW, метаданные и `where`-филь
 
 ## Задание 7. Аналитика покрытия
 
-_не выполнено_
+**Пробелы:** удалены `the_force.md` (Lumen Field), `mustafar.md` (Cinderreach), `darth_maul.md` (Vex Korran); архив в `Task7/removed/`.
+
+**Golden set:** 13 вопросов в [`Task7/golden_questions.txt`](./Task7/golden_questions.txt) (8 answer + 5 refuse).
+
+**Скрипты:** `rag/query_logger.py`, `scripts/evaluate_rag.py` → `Task7/query_logs.jsonl`, `evaluation_report.txt`.
+
+**Выводы:** 5 пробелов; риск ложных top-k на «планеты» и Voidbound; рекомендации — golden set в CI, метаданные entity_type, порог 0.40 для персон.
+
+Подробнее и sequence diagram: [Task7/README.md](./Task7/README.md).

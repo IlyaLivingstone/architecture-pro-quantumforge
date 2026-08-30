@@ -16,6 +16,7 @@ from dotenv import load_dotenv
 load_dotenv(ROOT / ".env")
 
 from rag.pipeline import RAGPipeline  # noqa: E402
+from rag.query_logger import QueryLogger  # noqa: E402
 from rag.security import SecurityConfig  # noqa: E402
 
 
@@ -34,7 +35,7 @@ def print_response(result) -> None:
         print("\n(dry-run: LLM не вызывался)")
 
 
-def repl(pipeline: RAGPipeline) -> None:
+def repl(pipeline: RAGPipeline, query_logger: QueryLogger | None = None) -> None:
     print("Nexara RAG-бот. Пустой ввод или 'exit' — выход.\n")
     while True:
         try:
@@ -47,6 +48,8 @@ def repl(pipeline: RAGPipeline) -> None:
             break
         result = pipeline.answer(question)
         print_response(result)
+        if query_logger:
+            query_logger.log(result)
 
 
 def main() -> None:
@@ -65,6 +68,12 @@ def main() -> None:
         action="store_true",
         help="отключить фильтры безопасности (демо уязвимости, Задание 5)",
     )
+    parser.add_argument(
+        "--log-jsonl",
+        type=Path,
+        default=None,
+        help="append JSONL-лог запроса (Задание 7)",
+    )
     args = parser.parse_args()
 
     security = SecurityConfig.disabled() if args.unsafe else SecurityConfig()
@@ -77,11 +86,18 @@ def main() -> None:
         security=security,
     )
 
+    query_logger = (
+        QueryLogger(args.log_jsonl, min_score=args.min_score) if args.log_jsonl else None
+    )
+
     if args.ask:
-        print_response(pipeline.answer(args.ask))
+        result = pipeline.answer(args.ask)
+        print_response(result)
+        if query_logger:
+            query_logger.log(result)
         return
 
-    repl(pipeline)
+    repl(pipeline, query_logger)
 
 
 if __name__ == "__main__":
