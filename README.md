@@ -27,7 +27,7 @@ YandexGPT: скопируйте `.env.example` → `.env`, затем `python3.1
 | [Task2/](./Task2/) | Подготовка базы знаний |
 | [Task3/](./Task3/) | Векторный индекс (FAISS) |
 | [Task4/](./Task4/) | RAG-бот (Few-shot, CoT) |
-| [Task5/](./Task5/) | Демо, injection-тест, лог |
+| [Task5/](./Task5/) | Демо, injection-тест, лог ([`demo_log.txt`](./Task5/demo_log.txt) — снимок до Task 7) |
 | [Task6/](./Task6/) | Cron, update_index, inbox |
 | [Task7/](./Task7/) | Golden set, evaluate, покрытие |
 | [knowledge_base/](./knowledge_base/) | 40 документов (Nexara) |

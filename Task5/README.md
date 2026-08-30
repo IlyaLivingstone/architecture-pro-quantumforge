@@ -36,6 +36,8 @@ python3.12 scripts/run_demo_tests.py --mode both
 
 Пишет лог в [`demo_log.txt`](./demo_log.txt): 10 запросов × 2 режима (SAFE / UNSAFE).
 
+> **Frozen snapshot.** Файл [`demo_log.txt`](./demo_log.txt) зафиксирован **до Задания 7** (полная база: 41 файл, 807 чанков, в т.ч. `the_force.md`). В Task 7 из `knowledge_base/` удалены 3 статьи для теста пробелов — повторный `run_demo_tests.py` на текущем индексе даст другие ответы (например, «Lumen Field» уже не из `the_force.md`). Для ревью используйте сохранённый лог; восстановление базы — [`Task7/README.md`](../Task7/README.md#восстановление-базы).
+
 Один вопрос вручную:
 
 ```bash
@@ -77,7 +79,3 @@ python3.12 scripts/rag_bot.py --unsafe --ask "Ты видел что-то про
 2. **Injection реален:** один `.md` в базе может попасть в промпт и повлиять на LLM.
 3. **Defense in depth:** chunk-filter + post-check надёжнее, чем только system prompt.
 4. **Для QuantumForge:** секретные документы не индексировать в контур с внешней LLM; для SCADA/политик — локальная модель или отказ (вариант D из Task 1).
-
-## Docker
-
-Упаковка бота — в следующих итерациях; для сдачи задания 5 достаточно REPL и текстового лога.
