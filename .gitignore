@@ -6,3 +6,4 @@ index/
 faiss.index
 *.pkl
 .env
+logs/

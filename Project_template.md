@@ -69,7 +69,15 @@ ChromaDB удобнее: SQLite + HNSW, метаданные и `where`-филь
 
 ## Задание 6. Ежедневное обновление индекса
 
-_не выполнено_
+**Источник:** `docs/incoming/` — inbox для новых `.md` (симуляция Confluence/Git drop).
+
+**Скрипт:** `scripts/update_index.py` — SHA256 → sync в `knowledge_base/` → пересборка FAISS → лог в `logs/update_index.log`.
+
+**Cron:** `scripts/cron/run_update.sh`, расписание **06:00 UTC** ежедневно ([`crontab.example`](./scripts/cron/crontab.example)).
+
+**Демо:** `docs/incoming/quantumforge_sdk_release_notes.md` → +чunks в индексе.
+
+Подробнее и диаграмма PlantUML: [Task6/README.md](./Task6/README.md).
 
 ## Задание 7. Аналитика покрытия
 
