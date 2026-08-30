@@ -1,0 +1,35 @@
+@startuml
+title QuantumForge — ежедневное обновление индекса (Container)
+
+top to bottom direction
+
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Person(ops, "Platform Ops", "Настраивает cron, смотрит логи при ошибках")
+
+System_Ext(cron, "Cron Scheduler", "macOS/Linux crontab, каждый день 06:00 UTC")
+System_Ext(docSource, "Confluence / Git CI", "Экспорт и drop новых Markdown-документов")
+
+Container_Boundary(IndexUpdate, "Index Update Pipeline") {
+    Container(incoming, "docs/incoming/", "Filesystem", "Inbox: новые и изменённые .md")
+    Container(wrapper, "run_update.sh", "bash", "Активирует venv, вызывает update_index, exit code для cron")
+    Container(updater, "update_index.py", "Python 3.12", "SHA256 → sync → chunk → MiniLM → FAISS rebuild")
+    Container(kb, "knowledge_base/", "Markdown", "Корпус Nexara (статьи + синхронизированные документы)")
+    ContainerDb(index, "index/", "FAISS + JSON", "faiss.index, chunks.json, manifest.json")
+    ContainerDb(log, "logs/update_index.log", "Text", "Старт/фinish, added/updated, размер индекса, errors")
+}
+
+System_Ext(ragBot, "RAG Bot", "scripts/rag_bot.py — семантический поиск и ответы")
+
+Rel(docSource, incoming, "Кладёт новые файлы", "export / git push")
+Rel(ops, cron, "crontab -e, мониторинг")
+Rel(cron, wrapper, "Запускает по расписанию")
+Rel(wrapper, updater, "python3.12 scripts/update_index.py")
+Rel(updater, incoming, "Сканирует, сравнивает SHA256")
+Rel(updater, kb, "Копирует новые/изменённые")
+Rel(updater, index, "Пересобирает IndexFlatIP")
+Rel(updater, log, "Append строки статуса")
+Rel(ragBot, index, "Retrieval top-k", "FAISS + MiniLM")
+Rel(ragBot, kb, "Метаданные чанков (source, title)")
+
+@enduml
