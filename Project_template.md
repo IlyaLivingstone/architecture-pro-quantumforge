@@ -31,7 +31,7 @@ ChromaDB удобнее: SQLite + HNSW, метаданные и `where`-филь
 
 Подробнее: [Task2/README.md](./Task2/README.md).
 
-Пересборка: `python3 scripts/build_knowledge_base.py`
+Пересборка: `python3.12 scripts/build_knowledge_base.py`
 
 ## Задание 3. Создание векторного индекса
 
@@ -41,13 +41,19 @@ ChromaDB удобнее: SQLite + HNSW, метаданные и `where`-филь
 
 **Чанкинг:** абзацы Markdown (~250 слов), длинные — по токенам (256 / overlap 32). **806 чанков** из 40 файлов, сборка ~38 с на CPU.
 
-**Скрипт:** `scripts/build_index.py` (`build` / `search`).
+**Скрипт:** `python3.12 scripts/build_index.py` (`build` / `search`).
 
 Подробнее и примеры запросов: [Task3/README.md](./Task3/README.md).
 
 ## Задание 4. Реализация RAG-бота
 
-_не выполнено_
+**LLM:** YandexGPT Lite (`gpt://{YC_FOLDER_ID}/yandexgpt-lite`), ключи в `.env`.
+
+**Цепочка:** `rag/` — retriever (FAISS + MiniLM) → промпт (few-shot + CoT) → YandexGPT → ответ. Порог релевантности 0.35, иначе «Я не знаю».
+
+**Интерфейс:** консольный REPL — `python3.12 scripts/rag_bot.py` (`--ask`, `--dry-run`).
+
+Подробнее и примеры диалогов: [Task4/README.md](./Task4/README.md).
 
 ## Задание 5. Запуск и демонстрация
 

@@ -5,3 +5,4 @@ __pycache__/
 index/
 faiss.index
 *.pkl
+.env

@@ -19,7 +19,7 @@ scripts/
 ## Как пересобрать базу
 
 ```bash
-python3 scripts/build_knowledge_base.py
+python3.12 scripts/build_knowledge_base.py
 ```
 
 Скрипт:

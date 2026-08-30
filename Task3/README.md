@@ -30,14 +30,16 @@
 
 ## Сборка и поиск
 
+Требуется **Python 3.12** (FAISS/torch; не используйте системный `python` на macOS — часто это 3.8).
+
 ```bash
 cd architecture-pro-quantumforge
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-python scripts/build_index.py build
-python scripts/build_index.py search "Who is Kael Morvain?" --k 3
+python3.12 scripts/build_index.py build
+python3.12 scripts/build_index.py search "Who is Kael Morvain?" --k 3
 ```
 
 ## Статистика (MacBook, CPU, Python 3.12)
