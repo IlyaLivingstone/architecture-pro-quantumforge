@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.12
 """Скачивает статьи с вики, чистит текст и подменяет термины."""
 
 from __future__ import annotations

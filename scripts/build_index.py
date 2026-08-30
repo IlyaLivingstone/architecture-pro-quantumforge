@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3.12
 """Чанкинг базы знаний, эмбеддинги MiniLM и FAISS IndexFlatIP."""
 
 from __future__ import annotations
