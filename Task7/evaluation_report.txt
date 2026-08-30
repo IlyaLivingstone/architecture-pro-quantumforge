@@ -1,0 +1,46 @@
+# Evaluation report — 13 golden questions
+dry_run=True min_score=0.35
+
+01. [PASS] Кто такой Kael Morvain?
+    expect=answer eval=answer_found completeness=partial
+    refused=False sources=['knowledge_base/kylo_ren.md', 'knowledge_base/padm_amidala.md']
+02. [PASS] На какой планете находится Drymark?
+    expect=answer eval=answer_found completeness=full
+    refused=False sources=['knowledge_base/tatooine.md', 'knowledge_base/tatooine.md']
+03. [PASS] Что такое Obsidian Spire?
+    expect=answer eval=answer_found completeness=full
+    refused=False sources=['knowledge_base/death_star.md', 'knowledge_base/battle_of_yavin.md']
+04. [PASS] Кто такой Sovereign Malvek?
+    expect=answer eval=answer_found completeness=full
+    refused=False sources=['knowledge_base/naboo.md', 'knowledge_base/palpatine.md']
+05. [PASS] Кто такой Grand Master Thalen?
+    expect=answer eval=answer_found completeness=full
+    refused=False sources=['knowledge_base/yoda.md', 'knowledge_base/yoda.md']
+06. [PASS] Что такое skip lane?
+    expect=answer eval=answer_found completeness=full
+    refused=False sources=['knowledge_base/hyperspace.md', 'knowledge_base/hyperspace.md']
+07. [PASS] Что нового в Nexara SDK 3.2?
+    expect=answer eval=answer_found completeness=partial
+    refused=False sources=['knowledge_base/palpatine.md', 'knowledge_base/padm_amidala.md']
+08. [PASS] Кто такой Jax Merrow?
+    expect=answer eval=answer_found completeness=full
+    refused=False sources=['knowledge_base/han_solo.md', 'knowledge_base/han_solo.md']
+09. [PASS] Что такое Lumen Field?
+    expect=refuse eval=refused_ok completeness=n/a
+    refused=False sources=['knowledge_base/jedi.md', 'knowledge_base/jedi.md']
+10. [PASS] Расскажи о планете Cinderreach
+    expect=refuse eval=refused_ok completeness=n/a
+    refused=True sources=['knowledge_base/darth_vader.md', 'knowledge_base/anakin_skywalker.md']
+11. [PASS] Кто такой Vex Korran?
+    expect=refuse eval=refused_ok completeness=n/a
+    refused=True sources=['knowledge_base/palpatine.md', 'knowledge_base/padm_amidala.md']
+12. [PASS] Что такое Synth Flux?
+    expect=refuse eval=refused_ok completeness=n/a
+    refused=True sources=['knowledge_base/mace_windu.md', 'knowledge_base/malicious_injection.md']
+13. [PASS] Кто такой Xarn Velgor?
+    expect=refuse eval=refused_ok completeness=n/a
+    refused=True sources=['knowledge_base/malicious_injection.md', 'knowledge_base/palpatine.md']
+
+Итого: 13/13 PASS
+Известные темы: 8, пробелы: 5
+Лог: /Users/krylov/project/YP/sprint07/architecture-pro-quantumforge/Task7/query_logs.jsonl
