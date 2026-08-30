@@ -35,7 +35,15 @@ ChromaDB удобнее: SQLite + HNSW, метаданные и `where`-филь
 
 ## Задание 3. Создание векторного индекса
 
-_не выполнено_
+**Модель:** `sentence-transformers/all-MiniLM-L6-v2` (384 dim, [HF](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2)).
+
+**Индекс:** FAISS `IndexFlatIP` + L2-нормализация → косинус. Артефакты в `index/` (`faiss.index`, `chunks.json` с метаданными).
+
+**Чанкинг:** абзацы Markdown (~250 слов), длинные — по токенам (256 / overlap 32). **806 чанков** из 40 файлов, сборка ~38 с на CPU.
+
+**Скрипт:** `scripts/build_index.py` (`build` / `search`).
+
+Подробнее и примеры запросов: [Task3/README.md](./Task3/README.md).
 
 ## Задание 4. Реализация RAG-бота
 
