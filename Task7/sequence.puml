@@ -1,0 +1,60 @@
+@startuml
+title RAG — обработка запроса и оценка покрытия (Sequence)
+
+autonumber
+
+actor User as user
+participant "rag_bot.py" as bot
+participant "RAGPipeline" as pipe
+participant "FaissRetriever" as ret
+database "FAISS index" as idx
+participant "YandexGPT Lite" as llm
+participant "QueryLogger" as log
+participant "evaluate_rag.py" as eval
+
+== Интерактивный запрос ==
+
+user -> bot : вопрос
+bot -> pipe : answer(question)
+pipe -> ret : search(query, top_k)
+ret -> idx : embed(query) +\nIndexFlatIP.search
+idx --> ret : ids + scores
+ret --> pipe : list[RetrievedChunk]\n(text, source, score)
+
+alt score < min_score (0.35)
+  pipe --> bot : refused «Я не знаю»
+  note right of pipe #FFECEC
+    **Сбой покрытия:**
+    сущность удалена
+    из knowledge_base
+  end note
+else релевантные чанки
+  alt dry-run / нет API-ключей
+    pipe --> bot : preview из top-1 чанка
+  else генерация
+    pipe -> llm : system + context + question
+    llm --> pipe : CoT + «Ответ:»
+    alt post-check (injection)
+      pipe --> bot : блок / отказ
+    else ok
+      pipe --> bot : RAGResponse
+    end
+  end
+end
+
+bot -> log : append JSONL\n(query, sources, success, …)
+log --> bot : ok
+
+== Автоматическая оценка (golden set) ==
+
+eval -> pipe : answer(golden_questions[i])
+pipe -> ret : search(query, top_k)
+ret -> idx : embed + search
+idx --> ret : ids + scores
+ret --> pipe : RetrievedChunk[]
+pipe --> eval : RAGResponse
+eval -> eval : expect answer/refuse\nkeywords + sources
+eval -> log : запись + evaluation\n(answer_found / refused_ok)
+eval --> eval : отчёт evaluation_report.txt
+
+@enduml

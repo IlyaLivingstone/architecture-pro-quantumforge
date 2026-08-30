@@ -1,0 +1,10 @@
+index update at 2026-08-30T20:56:45.692934+00:00
+status=ok duration=11.2s
+scanned=1 added=1 updated=0 unchanged=0 removed=0
+new files: quantumforge_sdk_release_notes.md
+index rebuilt: chunks 807 -> 808, faiss.index 1241133 bytes
+
+index update at 2026-08-30T20:57:05.717098+00:00
+status=ok duration=0.1s
+scanned=1 added=0 updated=0 unchanged=1 removed=0
+index rebuild skipped (no document changes)

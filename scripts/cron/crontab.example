@@ -1,0 +1,12 @@
+# Ежедневное обновление FAISS-индекса Nexara (macOS / Linux)
+# Установка: crontab -e и вставить строку ниже (путь замените на свой).
+#
+# Минуты Часы День Месяц ДеньНедели  Команда
+# Каждый день в 06:00 UTC (09:00 MSK летом):
+0 6 * * * /Users/krylov/project/YP/sprint07/architecture-pro-quantumforge/scripts/cron/run_update.sh
+#
+# При ошибке cron отправит письмо локальному пользователю (если настроен mail).
+# Повторный запуск — на следующий день; ручной перезапуск:
+#   bash scripts/cron/run_update.sh
+#
+# Windows (Task Scheduler): Program = bash, Arguments = полный путь к run_update.sh
